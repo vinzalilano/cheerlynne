@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leekspin Custom - Cheerlyynne Edition</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A premium, interactive custom copy of leekspin.co featuring cheerlyynne's photos, high-tech spin counters, audio track selectors, and a local leaderboard.">
+  <meta name="keywords" content="leekspin, loituma, ievan polkka, interactive, spin counter, cheerlyynne">
+  
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Audio Elements -->
+  <audio id="audio-player" loop>
+    <source id="audio-source" src="assets/polkka0.mp3" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Top Header Navigation -->
+  <header class="app-header">
+    <button id="btn-leaderboard" class="header-btn" aria-label="Toggle Leaderboard">
+      <i class="fa-solid fa-trophy text-orange"></i>
+      <span>Leaderboard</span>
+    </button>
+    
+    <div class="header-title-container">
+      <h1 id="header-title" class="glow-text">Welcome to Cheerlyynne's Spin Zone!</h1>
+    </div>
+    
+    <button id="btn-settings" class="header-btn" aria-label="Toggle Info & Settings">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>Info</span>
+    </button>
+  </header>
+
+  <!-- Left Sidebar: Leaderboard -->
+  <aside id="sidebar-leaderboard" class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fa-solid fa-ranking-star text-orange"></i> Spin Records</h2>
+      <button id="btn-close-leaderboard" class="close-btn" aria-label="Close Leaderboard">&times;</button>
+    </div>
+    <div class="sidebar-content">
+      <div class="leaderboard-table-container">
+        <table id="leaderboard-table">
+          <thead>
+            <tr>
+              <th style="width: 15%">Rank</th>
+              <th style="width: 50%">Name</th>
+              <th style="width: 35%">Time Spun</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <!-- Populated via Javascript -->
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="submit-score-section card">
+        <h3>Record Your Current Spin</h3>
+        <p class="score-preview">Current time: <span id="current-score-text">0.00s</span></p>
+        <form id="form-submit-score" class="submit-form">
+          <input type="text" id="input-nickname" placeholder="Nickname (max 8 chars)" maxlength="8" required autocomplete="off">
+          <button type="submit" class="primary-btn glow-button">Submit Score</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Sidebar: Info Panel -->
+  <aside id="sidebar-info" class="sidebar sidebar-right">
+    <div class="sidebar-header">
+      <h2><i class="fa-solid fa-circle-info text-blue"></i> About the Project</h2>
+      <button id="btn-close-info" class="close-btn" aria-label="Close Info">&times;</button>
+    </div>
+    <div class="sidebar-content">
+      <div class="info-card card">
+        <h3>Classic Leekspin Clone</h3>
+        <p>This is a modern, high-fidelity replica of the iconic website <strong>leekspin.co</strong> (Loituma Girl), but personalized with custom photography.</p>
+        <p>Built with vanilla HTML5, CSS3, and JavaScript, featuring responsive design, local storage high scores, and audio customization.</p>
+      </div>
+      <div class="info-card card">
+        <h3>How to Play</h3>
+        <p>1. Start the spin by clicking the main screen overlay.</p>
+        <p>2. Keep the website open! The timer tracks how long you've watched the leek spin.</p>
+        <p>3. Use the arrow buttons on the sides of the photo to cycle through different pictures.</p>
+        <p>4. Change the soundtrack using the music selection buttons at the bottom.</p>
+        <p>5. Open the Leaderboard to submit your record and view top spin times.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Application Container -->
+  <main class="main-container">
+    
+    <!-- Photo Spin Carousel -->
+    <section class="carousel-section">
+      <button id="btn-prev-photo" class="nav-arrow-btn prev-btn" aria-label="Previous Photo">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div id="photo-frame" class="photo-frame-container">
+
+
+        <img id="display-photo" src="assets/che1.jpg" alt="Cheerlyynne spinning a leek">
+        
+
+      </div>
+
+      <button id="btn-next-photo" class="nav-arrow-btn next-btn" aria-label="Next Photo">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </section>
+
+    <!-- Glowing Digital Timer Board -->
+    <section class="timer-section">
+      <div class="timer-card">
+        <div class="timer-label">Total Time Spun</div>
+        <div class="timer-display" id="timer-display">
+          <div class="timer-segment">
+            <span class="timer-digits" id="val-days">00</span>
+            <span class="timer-unit">Days</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-segment">
+            <span class="timer-digits" id="val-hours">00</span>
+            <span class="timer-unit">Hours</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-segment">
+            <span class="timer-digits" id="val-minutes">00</span>
+            <span class="timer-unit">Mins</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-segment">
+            <span class="timer-digits" id="val-seconds">00</span>
+            <span class="timer-unit">Secs</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-segment ms-segment">
+            <span class="timer-digits ms-digits" id="val-ms">000</span>
+            <span class="timer-unit">Ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audio Player Controls -->
+    <section class="audio-controls-section">
+      <div class="audio-control-card">
+        <div class="audio-info">
+          <span class="sound-wave" id="sound-wave-indicator">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span id="label-track-title">Loading Soundtrack...</span>
+        </div>
+        
+        <div class="audio-buttons-container">
+          <button id="btn-prev-track" class="audio-btn" aria-label="Previous Track">
+            <i class="fa-solid fa-backward"></i>
+          </button>
+          
+          <button id="btn-play-pause" class="audio-btn play-btn" aria-label="Play or Pause">
+            <i class="fa-solid fa-play"></i>
+          </button>
+          
+          <button id="btn-next-track" class="audio-btn" aria-label="Next Track">
+            <i class="fa-solid fa-forward"></i>
+          </button>
+        </div>
+
+        <div class="volume-container">
+          <i class="fa-solid fa-volume-high text-muted"></i>
+          <input type="range" id="slider-volume" min="0" max="1" step="0.05" value="0.7" aria-label="Volume Slider">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Backdrop overlay for browser Autoplay protection -->
+  <div id="start-overlay" class="start-overlay active">
+    <div class="start-card glass-panel text-center">
+      <div class="spinner-icon-container">
+        <!-- SVG spinning icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 250" class="overlay-leek-svg spinning-slow">
+          <g>
+            <path d="M 40,230 Q 50,240 60,230 L 60,140 Q 50,145 40,140 Z" fill="#ffffff" stroke="#e0e0e0" stroke-width="1.5" />
+            <path d="M 40,140 Q 50,145 60,140 L 62,90 Q 50,95 38,90 Z" fill="#c2f97c" stroke="#a6e255" stroke-width="1.5" />
+            <path d="M 38,90 C 20,40 10,25 5,30 C 15,45 28,65 38,90 Z" fill="#5cbd35" stroke="#3e8421" stroke-width="1.5" />
+            <path d="M 46,92 C 48,40 50,20 48,5 C 54,20 54,40 54,92 Z" fill="#58ad30" stroke="#3b7a1d" stroke-width="1.5" />
+            <path d="M 62,90 C 80,40 90,25 95,30 C 85,45 72,65 62,90 Z" fill="#5cbd35" stroke="#3e8421" stroke-width="1.5" />
+          </g>
+        </svg>
+      </div>
+      <h2 class="glow-text">Ready to Spin?</h2>
+      <p>Modern browsers block music from playing automatically. Click below to start the music, timer, and spinning animation!</p>
+      <button id="btn-start" class="start-btn glow-button">
+        <i class="fa-solid fa-play"></i> Let's Spin!
+      </button>
+    </div>
+  </div>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <p>Original concept by Mr-Bossman. Personalized for Cheerlyynne.</p>
+      <div class="footer-links">
+        <a href="https://leekspin.co/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Original Site</a>
+        <span>&bull;</span>
+        <a href="https://github.com/Mr-Bossman/leekspin.github.io" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Original GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Local dev server scripts (not needed on Vercel)
+server.ps1
+server.js
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
